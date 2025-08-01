@@ -1,0 +1,96 @@
+import { type FC } from 'react';
+import { X, MessageSquareText, Zap, Clock, Calculator, Phone } from 'lucide-react';
+
+interface OnlineQuotesModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const OnlineQuotesModal: FC<OnlineQuotesModalProps> = ({ isOpen, onClose }) => {
+  if (!isOpen) return null;
+
+  const benefits = [
+    {
+      icon: Zap,
+      title: "Instant Estimates",
+      description: "Get quick price estimates for common repairs and maintenance services"
+    },
+    {
+      icon: Clock,
+      title: "24/7 Availability",
+      description: "Request quotes anytime, day or night, at your convenience"
+    },
+    {
+      icon: Calculator,
+      title: "Transparent Pricing",
+      description: "See detailed breakdowns of parts and labor costs upfront"
+    },
+    {
+      icon: Phone,
+      title: "Mobile-Friendly",
+      description: "Quotes are sent directly to your phone for easy reference"
+    }
+  ];
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-y-auto">
+      <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+        <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" onClick={onClose} />
+        
+        <div className="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl">
+          <div className="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+            <div className="absolute right-4 top-4">
+              <button
+                onClick={onClose}
+                className="rounded-full p-1 hover:bg-gray-100 transition-colors"
+              >
+                <X className="h-6 w-6 text-gray-500" />
+              </button>
+            </div>
+            
+            <div className="text-center mb-8">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
+                <MessageSquareText className="h-6 w-6 text-blue-600" />
+              </div>
+              <h3 className="mt-4 text-2xl font-bold text-gray-900">
+                Online Quotes Benefits
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {benefits.map((benefit, index) => (
+                <div key={index} className="flex space-x-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
+                      <benefit.icon className="h-5 w-5 text-blue-600" />
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-gray-900">
+                      {benefit.title}
+                    </h4>
+                    <p className="mt-1 text-gray-600">
+                      {benefit.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex w-full justify-center rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 sm:ml-3 sm:w-auto"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default OnlineQuotesModal;
